@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos — Le Jardin des Saveurs</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#1B5E20',
+                            greenLight: '#2E7D32',
+                            orange: '#F57C00',
+                            orangeHover: '#E65100',
+                            cream: '#FFF8F1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-about-bg {
+            background-image: linear-gradient(to right, rgba(16, 26, 20, 0.90) 0%, rgba(16, 26, 20, 0.68) 55%, rgba(16, 26, 20, 0.42) 100%),
+                              url('image/NOTREHISTOIRE.png');
+            background-size: cover;
+            background-position: center;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.7s ease-out forwards;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#FAF9F6] text-stone-800 antialiased selection:bg-orange-100 selection:text-orange-900">
+
+    <!-- EN-TÊTE : Logo, navigation et sélecteur de langue -->
+    <header class="site-header" id="siteHeader">
+        <div class="container site-header-inner">
+            <a class="site-brand" href="index.html">
+                <img src="image/imgLogo.PNG" alt="">
+                <span>Le Jardin des Saveurs</span>
+            </a>
+            <button class="site-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="primaryNav" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            <nav class="site-nav" id="primaryNav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="about.html" aria-current="page">Notre histoire</a><a href="menu.html">La carte</a><a href="gallery.html">Galerie</a><a href="reservation.html">Réservation</a><a href="contact.html">Contact</a></nav>
+            <div class="site-header-actions">
+                <a class="site-phone" href="tel:+213550123456"><i class="fa-solid fa-phone" aria-hidden="true"></i> +213 550 12 34 56</a>
+                <a class="site-reserve" href="reservation.html"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Réserver</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNIÈRE D'ENTRÉE ("DA5LA") : Notre histoire -->
+    <section class="hero-about-bg relative text-white pt-16 pb-28 sm:pt-24 sm:pb-36 overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-2xl animate-fade-up">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-orange-300 text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+                    Le Jardin des Saveurs &bull; Boudouaou
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-5">
+                    Notre <span class="italic text-orange-400">histoire</span> &amp; notre passion
+                </h1>
+
+                <p class="text-stone-200 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+                    Bienvenue à <strong class="text-white font-semibold">Le Jardin des Saveurs</strong>, votre espace gourmand à Boudouaou où tradition culinaire algérienne et accueil chaleureux se rencontrent autour de produits frais.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-stone-200">
+                    <div class="flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3.5 py-2 rounded-xl border border-white/10">
+                        <i data-lucide="heart-handshake" class="w-4 h-4 text-orange-400"></i>
+                        <span>Maison familiale</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3.5 py-2 rounded-xl border border-white/10">
+                        <i data-lucide="sprout" class="w-4 h-4 text-emerald-400"></i>
+                        <span>100% Fait maison</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3.5 py-2 rounded-xl border border-white/10">
+                        <i data-lucide="award" class="w-4 h-4 text-orange-400"></i>
+                        <span>Savoir-faire algérien</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTOIRE DU RESTAURANT : Création, cuisine et valeurs (Chevauchement Hero) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 sm:-mt-20 relative z-20">
+        <div class="bg-white rounded-3xl shadow-xl shadow-stone-900/5 border border-stone-100 p-6 sm:p-10 lg:p-12">
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-stone-100 pb-6 mb-8 gap-4">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full mb-2">
+                        À propos de notre maison
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900">
+                        La création, notre cuisine et nos valeurs
+                    </h2>
+                </div>
+                <div class="hidden md:flex w-14 h-14 rounded-2xl bg-orange-50 text-orange-600 items-center justify-center shrink-0">
+                    <i data-lucide="utensils-crossed" class="w-7 h-7"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Création -->
+                <div class="bg-[#FAF9F6] rounded-2xl p-6 border border-stone-100 hover:border-emerald-200 transition">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white font-serif font-bold flex items-center justify-center mb-4 shadow-sm">
+                        01
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900 mb-2.5">Création</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        <strong>Le Jardin des Saveurs</strong> a vu le jour à Boudouaou (Boumerdès) avec l'ambition de créer un restaurant convivial, ouvert aux familles et aux amateurs de bonne cuisine, où l'on se sent immédiatement chez soi.
+                    </p>
+                </div>
+
+                <!-- Notre cuisine -->
+                <div class="bg-[#FAF9F6] rounded-2xl p-6 border border-stone-100 hover:border-orange-200 transition">
+                    <div class="w-10 h-10 rounded-xl bg-[#F57C00] text-white font-serif font-bold flex items-center justify-center mb-4 shadow-sm">
+                        02
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900 mb-2.5">Notre cuisine</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Nous mettons à l'honneur le patrimoine gastronomique algérien — comme la <strong>Chakhchoukha</strong>, le <strong>Mtewem</strong> et nos pâtisseries traditionnelles — tout en proposant des créations actuelles préparées chaque jour avec soin.
+                    </p>
+                </div>
+
+                <!-- Nos valeurs -->
+                <div class="bg-[#FAF9F6] rounded-2xl p-6 border border-stone-100 hover:border-emerald-200 transition">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white font-serif font-bold flex items-center justify-center mb-4 shadow-sm">
+                        03
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900 mb-2.5">Nos valeurs</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Authenticité, générosité et respect des produits sont au cœur de chaque assiette. Chaque service est pensé pour offrir un moment simple, sincère et mémorable autour de la table.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOS ENGAGEMENTS : 3 blocs (produits frais • accueil • qualité) -->
+    <section class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Notre philosophie</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1.5 mb-3">Nos Engagements</h2>
+                <p class="text-sm sm:text-base text-stone-600">Trois piliers essentiels qui guident notre travail au quotidien.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Produits frais -->
+                <div class="bg-white rounded-3xl p-8 border border-stone-100 shadow-lg shadow-stone-900/5 hover:-translate-y-1 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900 mb-3">Produits frais</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Sélection rigoureuse d'ingrédients frais et locaux chaque jour pour garantir goût, naturel et fraîcheur dans chaque plat.
+                    </p>
+                </div>
+
+                <!-- Accueil -->
+                <div class="bg-[#FFF8F1] rounded-3xl p-8 border border-orange-200/70 shadow-lg shadow-orange-900/5 hover:-translate-y-1 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900 mb-3">Accueil chaleureux</h3>
+                    <p class="text-sm text-stone-700 leading-relaxed">
+                        Une équipe attentive et souriante, dédiée à vous offrir une hospitalité chaleureuse en salle comme en famille.
+                    </p>
+                </div>
+
+                <!-- Qualité -->
+                <div class="bg-white rounded-3xl p-8 border border-stone-100 shadow-lg shadow-stone-900/5 hover:-translate-y-1 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900 mb-3">Qualité &amp; Savoir-faire</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Des recettes maîtrisées, un savoir-faire maison et une exigence constante de la préparation jusqu'au service.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- L'ÉQUIPE / LE LIEU : 4 photos avec courtes légendes -->
+    <section class="pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Immersion</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1.5 mb-3">L'Équipe &amp; Le Lieu</h2>
+                <p class="text-sm sm:text-base text-stone-600">Un aperçu de notre salle, de notre cuisine et des personnes qui font vivre le restaurant.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Photo 1 -->
+                <figure class="group bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-lg shadow-stone-900/5">
+                    <div class="h-56 overflow-hidden bg-stone-100">
+                        <img src="image/lieu-salle.png"
+                             alt="Salle principale du restaurant"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <figcaption class="p-5 text-sm text-stone-700 font-medium leading-relaxed">
+                        Notre salle lumineuse et conviviale pour vos repas en famille.
+                    </figcaption>
+                </figure>
+
+                <!-- Photo 2 -->
+                <figure class="group bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-lg shadow-stone-900/5">
+                    <div class="h-56 overflow-hidden bg-stone-100">
+                        <img src="image/equipe-cuisine.png"
+                             alt="Équipe en cuisine"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <figcaption class="p-5 text-sm text-stone-700 font-medium leading-relaxed">
+                        Notre brigade en cuisine préparant chaque plat avec passion.
+                    </figcaption>
+                </figure>
+
+                <!-- Photo 3 -->
+                <figure class="group bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-lg shadow-stone-900/5">
+                    <div class="h-56 overflow-hidden bg-stone-100">
+                        <img src="image/lieu-terrasse.png"
+                             alt="Espace détente et tables"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <figcaption class="p-5 text-sm text-stone-700 font-medium leading-relaxed">
+                        Un cadre apaisant et soigné pensé pour votre confort.
+                    </figcaption>
+                </figure>
+
+                <!-- Photo 4 -->
+                <figure class="group bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-lg shadow-stone-900/5">
+                    <div class="h-56 overflow-hidden bg-stone-100">
+                        <img src="image/equipe-service.png"
+                             alt="Équipe d'accueil et service"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <figcaption class="p-5 text-sm text-stone-700 font-medium leading-relaxed">
+                        Notre équipe d'accueil à l'écoute pour un service attentionné.
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION BANNER -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="bg-gradient-to-r from-[#1B5E20] to-[#2E7D32] rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl shadow-emerald-900/15">
+            <div class="text-center lg:text-left max-w-xl">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Envie de découvrir nos saveurs ?</h2>
+                <p class="text-emerald-100 text-sm sm:text-base">Parcourez notre carte ou réservez directement votre table à Boudouaou en quelques clics.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="menu.html" class="px-6 py-3 rounded-full bg-white text-emerald-900 font-semibold text-sm hover:bg-stone-100 transition shadow-sm">
+                    Découvrir le menu
+                </a>
+                <a href="reservation.html" class="px-6 py-3 rounded-full bg-[#F57C00] hover:bg-[#E65100] text-white font-semibold text-sm transition shadow-md">
+                    Réserver une table
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIED DE PAGE : Coordonnées, horaires, réseaux sociaux -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer-grid">
+                <div>
+                    <a class="site-footer-brand" href="index.html">Le Jardin des Saveurs</a>
+                    <p>Une cuisine traditionnelle et moderne, préparée avec soin à Boudouaou.</p>
+                </div>
+                <div>
+                    <h2>Liens rapides</h2>
+                    <ul class="site-footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="about.html">Notre histoire</a></li>
+                        <li><a href="menu.html">La carte</a></li>
+                        <li><a href="gallery.html">Galerie</a></li>
+                        <li><a href="reservation.html">Réservation</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Contact &amp; horaires</h2>
+                    <ul class="site-footer-contact">
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Boudouaou, Boumerdès, Algérie</span></li>
+                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+213550123456">+213 550 12 34 56</a></li>
+                        <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><a href="mailto:contact@lejardindessaveurs.dz">contact@lejardindessaveurs.dz</a></li>
+                        <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>Tous les jours : 11 h – 23 h</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer-bottom"><p>© 2026 Le Jardin des Saveurs. Tous droits réservés.</p></div>
+        </div>
+    </footer>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+    <script src="site.js" defer></script>
+</body>
+</html>

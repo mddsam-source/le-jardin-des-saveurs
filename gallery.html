@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Galerie - Le Jardin des Saveurs</title>
+    <meta name="description" content="Découvrez la galerie du restaurant Le Jardin des Saveurs.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="gallery.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER ORIGINAL -->
+
+    <header class="site-header" id="siteHeader">
+        <div class="container site-header-inner">
+            <a class="site-brand" href="index.html">
+                <img src="image/imgLogo.PNG" alt="">
+                <span>Le Jardin des Saveurs</span>
+            </a>
+            <button class="site-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="primaryNav" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            <nav class="site-nav" id="primaryNav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="about.html">Notre histoire</a><a href="menu.html">La carte</a><a href="gallery.html" aria-current="page">Galerie</a><a href="reservation.html">Réservation</a><a href="contact.html">Contact</a></nav>
+            <div class="site-header-actions">
+                <a class="site-phone" href="tel:+213550123456"><i class="fa-solid fa-phone" aria-hidden="true"></i> +213 550 12 34 56</a>
+                <a class="site-reserve" href="reservation.html"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Réserver</a>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- GALLERY HERO -->
+
+    <section class="gallery-hero">
+
+        <div class="hero-overlay"></div>
+
+        <div class="gallery-hero-content">
+
+            <span class="hero-label">
+                <i class="fa-solid fa-camera"></i>
+                LE JARDIN DES SAVEURS
+            </span>
+
+            <h1>
+                L'art de savourer,<br>
+                <span>le plaisir de partager.</span>
+            </h1>
+
+            <p>
+                Découvrez notre univers gourmand à travers nos plats,
+                nos créations et les moments qui rendent chaque visite unique.
+            </p>
+
+            <a href="#galerie" class="hero-gallery-btn">
+                Explorer la galerie
+                <i class="fa-solid fa-arrow-down"></i>
+            </a>
+
+            <div class="hero-details">
+                <span><i class="fa-solid fa-utensils"></i> Cuisine authentique</span>
+                <span><i class="fa-solid fa-heart"></i> Préparé avec passion</span>
+                <span><i class="fa-solid fa-star"></i> Moments délicieux</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="gallery-introduction">
+
+        <span class="small-title">UN UNIVERS DE SAVEURS</span>
+
+        <h2>Chaque image raconte <span>une histoire.</span></h2>
+
+        <p>
+            Des plats généreux aux desserts délicats,
+            découvrez les saveurs et l'ambiance de notre restaurant.
+        </p>
+
+        <div class="title-decoration">
+            <span></span>
+            <i class="fa-solid fa-leaf"></i>
+            <span></span>
+        </div>
+
+    </section>
+
+
+    <!-- GALERIE PHOTOS -->
+
+    <section class="gallery-section" id="galerie">
+
+        <div class="gallery-toolbar">
+
+            <div>
+                <span class="small-title">NOTRE COLLECTION</span>
+                <h2>Nos instants gourmands</h2>
+            </div>
+
+            <span class="photo-number">
+                <i class="fa-regular fa-images"></i>
+                15 Photos
+            </span>
+
+        </div>
+
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="image/chakh.png" alt="Chakhchoukha traditionnelle" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Tradition</span>
+                    <h3>Chakhchoukha maison</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/mtewem.png" alt="Mtewem traditionnel" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Saveurs</span>
+                    <h3>Mtewem traditionnel</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/tadjin.png" alt="Plat traditionnel au poulet" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Fait maison</span>
+                    <h3>Saveurs d'Algérie</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/lieu-salle.png" alt="Salle du restaurant" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Ambiance</span>
+                    <h3>Notre restaurant</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/Tiramisu.png" alt="Tiramisu maison" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Douceur</span>
+                    <h3>Nos desserts</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/maqrout.png" alt="Makrout au miel" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Gourmandise</span>
+                    <h3>Makrout au miel</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/qalbluz.png" alt="Qalb el louz" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Douceur</span>
+                    <h3>Qalb el louz</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/lieu-terrasse.png" alt="Terrasse du restaurant" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Élégance</span>
+                    <h3>Un cadre raffiné</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/griwech.png" alt="Griwech traditionnel" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Tradition</span>
+                    <h3>Griwech au miel</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/Choco.png" alt="Moelleux au chocolat" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Douceur</span>
+                    <h3>Nos gourmandises</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/tarte.png" alt="Tarte au citron" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Authenticité</span>
+                    <h3>Le goût du frais</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/equipe-cuisine.png" alt="Équipe en cuisine" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Convivialité</span>
+                    <h3>Un lieu de partage</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/sitron.png" alt="Boisson fraîche au citron" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Tradition</span>
+                    <h3>Saveurs authentiques</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/equipe-service.png" alt="Équipe de service" loading="lazy">
+                <div class="photo-overlay">
+                    <span>Hospitalité</span>
+                    <h3>Notre espace</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+<img src="image/img.jpg" alt="Plat maison"
+     loading="lazy">                <div class="photo-overlay">
+                    <span>Nature</span>
+                    <h3>Le plaisir du frais</h3>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MESSAGE FINAL -->
+
+    <section class="gallery-message">
+
+        <div class="message-icon">
+            <i class="fa-solid fa-heart"></i>
+        </div>
+
+        <span class="small-title">LE PLAISIR DE PARTAGER</span>
+
+        <h2>Un bon repas, des souvenirs <span>inoubliables.</span></h2>
+
+        <p>
+            Plus qu'un restaurant, un lieu de partage et de convivialité.
+            Venez découvrir nos spécialités et profiter d'un moment
+            agréable en famille ou entre amis.
+        </p>
+
+        <a href="contact.html" class="gallery-btn">
+            Nous rendre visite
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </section>
+
+
+    <!-- LIGHTBOX -->
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="galleryQuickViewTitle" hidden>
+
+        <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <button class="lightbox-prev" id="lightboxPrev" aria-label="Photo précédente">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="lightbox-content">
+            <img src="image/chakh.png" alt="Photo agrandie" id="lightboxImage">
+            <div class="lightbox-details">
+                <h2 id="galleryQuickViewTitle"></h2>
+                <p id="galleryQuickViewDescription"></p>
+                <a class="quick-view-reserve" href="reservation.html">
+                    <span>Réserver une table</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+
+        <button class="lightbox-next" id="lightboxNext" aria-label="Photo suivante">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+
+    </div>
+
+
+    <!-- FOOTER ORIGINAL -->
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer-grid">
+                <div>
+                    <a class="site-footer-brand" href="index.html">Le Jardin des Saveurs</a>
+                    <p>Une cuisine traditionnelle et moderne, préparée avec soin à Boudouaou.</p>
+                </div>
+                <div>
+                    <h2>Liens rapides</h2>
+                    <ul class="site-footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="about.html">Notre histoire</a></li>
+                        <li><a href="menu.html">La carte</a></li>
+                        <li><a href="gallery.html">Galerie</a></li>
+                        <li><a href="reservation.html">Réservation</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Contact &amp; horaires</h2>
+                    <ul class="site-footer-contact">
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Boudouaou, Boumerdès, Algérie</span></li>
+                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+213550123456">+213 550 12 34 56</a></li>
+                        <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><a href="mailto:contact@lejardindessaveurs.dz">contact@lejardindessaveurs.dz</a></li>
+                        <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>Tous les jours : 11 h – 23 h</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer-bottom"><p>© 2026 Le Jardin des Saveurs. Tous droits réservés.</p></div>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT LIGHTBOX -->
+
+    <script>
+
+        const galleryImages = document.querySelectorAll(".gallery-item img");
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const closeButton = document.getElementById("lightboxClose");
+        const prevButton = document.getElementById("lightboxPrev");
+        const nextButton = document.getElementById("lightboxNext");
+        const counter = document.getElementById("lightboxCounter");
+        const quickViewTitle = document.getElementById("galleryQuickViewTitle");
+        const quickViewDescription = document.getElementById("galleryQuickViewDescription");
+
+        let currentImage = 0;
+        let opener;
+        const translateGalleryText = (text) =>
+            window.siteTranslateText ? window.siteTranslateText(text) : text;
+
+        function showImage(index) {
+
+            currentImage = (index + galleryImages.length) % galleryImages.length;
+
+            lightboxImage.src = galleryImages[currentImage].src;
+            lightboxImage.alt = galleryImages[currentImage].alt;
+            const photoItem = galleryImages[currentImage].closest(".gallery-item");
+            const title = photoItem.querySelector(".photo-overlay h3");
+            const description = photoItem.querySelector(".photo-overlay span");
+            quickViewTitle.textContent = translateGalleryText(title.textContent.trim());
+            quickViewDescription.textContent = translateGalleryText(description.textContent.trim());
+
+            counter.textContent = (currentImage + 1) + " / " + galleryImages.length;
+
+        }
+
+        window.updateGalleryQuickViewLanguage = function () {
+            if (lightbox.classList.contains("active")) {
+                showImage(currentImage);
+            }
+        };
+
+        function openLightbox(index) {
+
+            showImage(index);
+            opener = galleryImages[index].parentElement;
+            lightbox.classList.add("active");
+            lightbox.hidden = false;
+            document.body.classList.add("lightbox-open");
+            requestAnimationFrame(() => closeButton.focus());
+
+        }
+
+        function closeLightbox() {
+
+            lightbox.classList.remove("active");
+            lightbox.hidden = true;
+            document.body.classList.remove("lightbox-open");
+            if (opener) opener.focus();
+
+        }
+
+        galleryImages.forEach((image, index) => {
+            const item = image.parentElement;
+            item.setAttribute("role", "button");
+            item.setAttribute("tabindex", "0");
+            item.setAttribute("aria-label", `${image.alt} — ${translateGalleryText("ouvrir les détails")}`);
+
+            item.addEventListener("click", () => {
+                openLightbox(index);
+            });
+
+            item.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openLightbox(index);
+                }
+            });
+
+        });
+
+        closeButton.addEventListener("click", closeLightbox);
+
+        nextButton.addEventListener("click", () => {
+            showImage(currentImage + 1);
+        });
+
+        prevButton.addEventListener("click", () => {
+            showImage(currentImage - 1);
+        });
+
+        lightbox.addEventListener("click", (event) => {
+
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+
+        });
+
+        document.addEventListener("keydown", (event) => {
+
+            if (!lightbox.classList.contains("active")) return;
+
+            if (event.key === "Escape") closeLightbox();
+            if (event.key === "ArrowRight") showImage(currentImage + 1);
+            if (event.key === "ArrowLeft") showImage(currentImage - 1);
+
+        });
+
+    </script>
+
+    <script src="site.js" defer></script>
+</body>
+</html>

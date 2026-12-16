@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notre Carte — Le Jardin des Saveurs</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
+                        serif: ['"Playfair Display"', '"Cairo"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#1B5E20',
+                            greenLight: '#2E7D32',
+                            orange: '#F57C00',
+                            orangeHover: '#E65100',
+                            cream: '#FFF8F1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html[dir="rtl"] body {
+            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+        }
+        .hero-menu-bg {
+            background-image: linear-gradient(to right, rgba(16, 26, 20, 0.90) 0%, rgba(16, 26, 20, 0.68) 55%, rgba(16, 26, 20, 0.45) 100%),
+                              url('image/bckgroundmenu.png');
+            background-size: cover;
+            background-position: center;
+        }
+        html[dir="rtl"] .hero-menu-bg {
+            background-image: linear-gradient(to left, rgba(16, 26, 20, 0.90) 0%, rgba(16, 26, 20, 0.68) 55%, rgba(16, 26, 20, 0.45) 100%),
+                              url('image/bckgroundmenu.png');
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.7s ease-out forwards;
+        }
+        .dish-card {
+            animation: fadeUp 0.65s ease-out both;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+        }
+        .dish-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 35px rgba(27, 94, 32, 0.12);
+            border-color: rgba(245, 124, 0, 0.35);
+        }
+        .filter-pill.active {
+            background-color: #1B5E20;
+            color: #ffffff;
+            border-color: #1B5E20;
+            box-shadow: 0 8px 18px rgba(27, 94, 32, 0.22);
+        }
+
+        /* ===== FOOTER - LE JARDIN DES SAVEURS ===== */
+        .restaurant-footer {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #14251b 0%, #193b29 55%, #10251b 100%);
+            color: #f8faf7;
+            margin-top: 40px;
+        }
+        .restaurant-footer::before {
+            content: "";
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: rgba(245, 124, 0, 0.10);
+            top: -190px;
+            right: -90px;
+            filter: blur(5px);
+            pointer-events: none;
+        }
+        .footer-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: auto;
+            padding: 65px 24px 38px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.2fr 1fr;
+            gap: 42px;
+        }
+        .footer-brand { max-width: 330px; }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .footer-logo-mark {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f59e0b, #e66a00);
+            box-shadow: 0 8px 22px rgba(245, 124, 0, .25);
+        }
+        .footer-logo-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            line-height: 1.2;
+            font-weight: 700;
+            color: #fff;
+        }
+        .footer-description {
+            color: #cbd5ce;
+            font-size: 13px;
+            line-height: 1.9;
+            margin: 0;
+        }
+        .footer-title {
+            color: #f5a342;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 5px 0 22px;
+        }
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+        .footer-links a, .footer-info-item {
+            color: #d7e0d9;
+            font-size: 13px;
+            text-decoration: none;
+            transition: color .25s ease, transform .25s ease;
+        }
+        .footer-links a:hover {
+            color: #ffad4d;
+            transform: translateX(4px);
+        }
+        .footer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .footer-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            line-height: 1.7;
+        }
+        .footer-info-item i {
+            color: #f59e0b;
+            width: 17px;
+            margin-top: 3px;
+            text-align: center;
+        }
+        .footer-socials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+        .footer-socials a {
+            width: 39px;
+            height: 39px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,.17);
+            border-radius: 50%;
+            color: #fff;
+            background: rgba(255,255,255,.07);
+            text-decoration: none;
+            transition: .25s ease;
+        }
+        .footer-socials a:hover {
+            color: #183323;
+            background: #f5a342;
+            border-color: #f5a342;
+            transform: translateY(-4px);
+        }
+        .footer-language {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        .footer-language a {
+            color: #e7eee8;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 7px;
+            padding: 6px 10px;
+            font-size: 11px;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+        .footer-language a:hover {
+            background: #f59e0b;
+            border-color: #f59e0b;
+            color: #14251b;
+        }
+        .footer-bottom {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(255,255,255,.13);
+            max-width: 1280px;
+            margin: auto;
+            padding: 19px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            color: #b9c8bd;
+            font-size: 12px;
+        }
+        .footer-bottom span:last-child { color: #f5a342; }
+        @media (max-width: 900px) {
+            .footer-container { grid-template-columns: repeat(2, 1fr); gap: 35px; }
+        }
+        @media (max-width: 560px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 48px 22px 30px;
+            }
+            .footer-brand { max-width: 100%; }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                padding: 18px 20px;
+            }
+        }
+
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#FAF9F6] text-stone-800 antialiased selection:bg-orange-100 selection:text-orange-900">
+
+    <!-- EN-TÊTE -->
+    <header class="site-header" id="siteHeader">
+        <div class="container site-header-inner">
+            <a class="site-brand" href="index.html">
+                <img src="image/imgLogo.PNG" alt="">
+                <span>Le Jardin des Saveurs</span>
+            </a>
+            <button class="site-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="primaryNav" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            <nav class="site-nav" id="primaryNav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="about.html">Notre histoire</a><a href="menu.html" aria-current="page">La carte</a><a href="gallery.html">Galerie</a><a href="reservation.html">Réservation</a><a href="contact.html">Contact</a></nav>
+            <div class="site-header-actions">
+                <a class="site-phone" href="tel:+213550123456"><i class="fa-solid fa-phone" aria-hidden="true"></i> +213 550 12 34 56</a>
+                <a class="site-reserve" href="reservation.html"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Réserver</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNIÈRE D'ENTRÉE ("DA5LA") -->
+    <section class="hero-menu-bg relative text-white pt-16 pb-28 sm:pt-24 sm:pb-36 overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-2xl animate-fade-up">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-orange-300 text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+                    <span data-i18n="heroBadge">Cuisine fraîche &amp; traditionnelle • Boudouaou</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-5" data-i18n="menuTitle">
+                    Notre <span class="italic text-orange-400">Carte</span> gourmande
+                </h1>
+
+                <p class="text-stone-200 text-base sm:text-lg leading-relaxed mb-8 max-w-xl" data-i18n="menuIntro">
+                    Découvrez notre sélection de mets raffinés, préparés chaque jour avec des produits frais et locaux. Une invitation à un voyage culinaire authentique.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-stone-200">
+                    <div class="flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3.5 py-2 rounded-xl border border-white/10">
+                        <i data-lucide="flame" class="w-4 h-4 text-orange-400"></i>
+                        <span data-i18n="tagTradition">Recettes du terroir</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3.5 py-2 rounded-xl border border-white/10">
+                        <i data-lucide="leaf" class="w-4 h-4 text-emerald-400"></i>
+                        <span data-i18n="tagFresh">Ingrédients frais</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3.5 py-2 rounded-xl border border-white/10">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-orange-400"></i>
+                        <span data-i18n="tagDaily">Préparé chaque jour</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTRES INTERACTIFS DES CATÉGORIES -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 sm:-mt-14 relative z-20 mb-10">
+        <div class="bg-white rounded-2xl shadow-xl shadow-stone-900/5 border border-stone-100 p-3 sm:p-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3" id="categoryFilters">
+            <button type="button" data-category="all" aria-pressed="true" class="filter-pill active px-4 py-2 rounded-xl border border-stone-200 text-xs sm:text-sm font-semibold transition cursor-pointer" data-i18n="filterAll">
+                Tout voir
+            </button>
+            <button type="button" data-category="specialites" aria-pressed="false" class="filter-pill px-4 py-2 rounded-xl border border-stone-200 text-xs sm:text-sm font-semibold text-stone-700 hover:border-emerald-600 transition cursor-pointer" data-i18n="catEntrees">
+                Spécialités
+            </button>
+            <button type="button" data-category="patisseries" aria-pressed="false" class="filter-pill px-4 py-2 rounded-xl border border-stone-200 text-xs sm:text-sm font-semibold text-stone-700 hover:border-emerald-600 transition cursor-pointer" data-i18n="catPlats">
+                Pâtisseries traditionnelles
+            </button>
+            <button type="button" data-category="desserts" aria-pressed="false" class="filter-pill px-4 py-2 rounded-xl border border-stone-200 text-xs sm:text-sm font-semibold text-stone-700 hover:border-emerald-600 transition cursor-pointer" data-i18n="catDesserts">
+                Desserts
+            </button>
+            <button type="button" data-category="boissons" aria-pressed="false" class="filter-pill px-4 py-2 rounded-xl border border-stone-200 text-xs sm:text-sm font-semibold text-stone-700 hover:border-emerald-600 transition cursor-pointer" data-i18n="catBoissons">
+                Boissons
+            </button>
+        </div>
+    </section>
+
+    <!-- CONTENU DE LA CARTE -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-16">
+
+        <!-- ENTRÉES -->
+        <div class="menu-category" data-category="specialites">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-stone-200/80 pb-4 mb-8 gap-2">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-emerald-700 font-semibold text-xs uppercase tracking-wider mb-1">
+                        <i class="fas fa-leaf"></i>
+                        <span data-i18n="badgeEntrees">Spécialités maison</span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900" data-i18n="catEntrees">Spécialités algériennes</h2>
+                    <p class="text-sm text-stone-500 mt-1" data-i18n="subEntrees">Découvrez nos plats traditionnels préparés avec soin pour vous faire savourer les spécialités de notre cuisine.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <article class="dish-card bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-md flex flex-col">
+                    <div class="h-52 overflow-hidden bg-stone-100 relative group">
+                        <img src="image/chakh.png" alt="Chakhchoukha" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-emerald-800 font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">1 800 DA</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2" data-i18n="dishChakhTitle">Chakhchoukha</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="dishChakhDesc">Feuilles de pâte traditionnelle servies avec une sauce rouge épicée, de la viande et des pois chiches.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="dish-card bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-md flex flex-col">
+                    <div class="h-52 overflow-hidden bg-stone-100 relative group">
+                        <img src="image/mtewem.png" alt="Mtewem" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-emerald-800 font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">1 200 DA</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2" data-i18n="dishMtewemTitle">Mtewem</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="dishMtewemDesc">Boulettes de viande hachée à l'ail, accompagnées d'une sauce blanche aux amandes.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="dish-card bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-md flex flex-col">
+                    <div class="h-52 overflow-hidden bg-stone-100 relative group">
+                        <img src="image/tadjin.png" alt="Chtitha Djedj" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-emerald-800 font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">1 500 DA</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2" data-i18n="dishChtithaTitle">Chtitha Djedj</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="dishChtithaDesc">Poulet mijoté dans une sauce rouge à l'ail, aux tomates et aux épices traditionnelles.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PLATS PRINCIPAUX -->
+        <div class="menu-category" data-category="patisseries">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-stone-200/80 pb-4 mb-8 gap-2">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-orange-600 font-semibold text-xs uppercase tracking-wider mb-1">
+                        <i class="fas fa-utensils"></i>
+                        <span data-i18n="badgePlats">Douceurs &amp; créations</span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900" data-i18n="catPlats">Pâtisseries traditionnelles</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <article class="dish-card bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-md flex flex-col">
+                    <div class="h-52 overflow-hidden bg-stone-100 relative group">
+                        <img src="image/qalbluz.png" alt="Qalb El Louz" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-orange-700 font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">300 DA</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2" data-i18n="dishQalbTitle">Qalb El Louz</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="dishQalbDesc">Gâteau traditionnel à base de semoule, parfumé à la fleur d'oranger et généreusement imbibé de sirop.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="dish-card bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-md flex flex-col">
+                    <div class="h-52 overflow-hidden bg-stone-100 relative group">
+                        <img src="image/griwech.png" alt="Griwech" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-orange-700 font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">250 DA</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2" data-i18n="dishGriwechTitle">Griwech</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="dishGriwechDesc">Pâtisserie traditionnelle croustillante, enrobée de miel et décorée de graines de sésame.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="dish-card bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-md flex flex-col">
+                    <div class="h-52 overflow-hidden bg-stone-100 relative group">
+                        <img src="image/maqrout.png" alt="Makrout au miel" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-orange-700 font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">100 DA</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2" data-i18n="dishMakroutTitle">Makrout au miel</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="dishMakroutDesc">Pâtisserie traditionnelle à base de semoule, fourrée aux dattes et enrobée de miel.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- DESSERTS -->
+        <div class="menu-category" data-category="desserts">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-stone-200/80 pb-4 mb-8 gap-2">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-emerald-700 font-semibold text-xs uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-ice-cream"></i>
+                        <span data-i18n="badgeDesserts">Fin de repas gourmande</span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900" data-i18n="catDesserts">Desserts</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <article class="dish-card bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-md flex flex-col">
+                    <div class="h-52 overflow-hidden bg-stone-100 relative group">
+                        <img src="image/tarte.png" alt="Tarte au Citron Meringuée" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-emerald-800 font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">1 200 DA</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2" data-i18n="dishTarteTitle">Tarte au Citron Meringuée</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="dishTarteDesc">Pâte sablée croustillante, crème au citron parfumée et meringue légère.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="dish-card bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-md flex flex-col">
+                    <div class="h-52 overflow-hidden bg-stone-100 relative group">
+                        <img src="image/Choco.png" alt="Moelleux au Chocolat" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-emerald-800 font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">1 300 DA</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2" data-i18n="dishChocoTitle">Moelleux au Chocolat</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="dishChocoDesc">Cœur fondant au chocolat noir servi avec une boule de glace vanille.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="dish-card bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-md flex flex-col">
+                    <div class="h-52 overflow-hidden bg-stone-100 relative group">
+                        <img src="image/Tiramisu.png" alt="Tiramisu Maison" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-emerald-800 font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">1 100 DA</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2" data-i18n="dishTiramisuTitle">Tiramisu Maison</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="dishTiramisuDesc">Biscuits imbibés de café, crème mascarpone onctueuse et cacao en poudre.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- BOISSONS (SÉPARÉE PROPREMENT DE DESSERTS) -->
+        <div class="menu-category" data-category="boissons">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-stone-200/80 pb-4 mb-8 gap-2">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-orange-600 font-semibold text-xs uppercase tracking-wider mb-1">
+                        <i class="fas fa-glass-cheers"></i>
+                        <span data-i18n="badgeBoissons">Rafraîchissements &amp; boissons chaudes</span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900" data-i18n="catBoissons">Boissons</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-8">
+                <article class="dish-card bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-md flex flex-col">
+                    <div class="h-52 overflow-hidden bg-stone-100 relative group">
+                        <img src="image/sitron.png" alt="Mojito Menthe Citron" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-emerald-800 font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">350 DA</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2" data-i18n="drinkMojitoTitle">Mojito Menthe Citron</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="drinkMojitoDesc">Boisson fraîche et pétillante au citron vert, feuilles de menthe fraîche et glaçons.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="dish-card bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-md flex flex-col">
+                    <div class="h-52 overflow-hidden bg-stone-100 relative group">
+                        <img src="image/chocoo.png" alt="Milkshake Chocolat" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-orange-700 font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">450 DA</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2" data-i18n="drinkMilkshakeTitle">Milkshake Chocolat</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="drinkMilkshakeDesc">Lait frappé onctueux au chocolat fondant, surmonté d'une chantilly légère.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="dish-card bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-md flex flex-col">
+                    <div class="h-52 overflow-hidden bg-stone-100 relative group">
+                        <img src="image/coffee.png" alt="Iced Coffee Caramel" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-emerald-800 font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">320 DA</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2" data-i18n="drinkIcedCoffeeTitle">Iced Coffee Caramel</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="drinkIcedCoffeeDesc">Café glacé parfumé au caramel doré avec un nuage de lait frais.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer-grid">
+                <div>
+                    <a class="site-footer-brand" href="index.html">Le Jardin des Saveurs</a>
+                    <p>Une cuisine traditionnelle et moderne, préparée avec soin à Boudouaou.</p>
+                </div>
+                <div>
+                    <h2>Liens rapides</h2>
+                    <ul class="site-footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="about.html">Notre histoire</a></li>
+                        <li><a href="menu.html">La carte</a></li>
+                        <li><a href="gallery.html">Galerie</a></li>
+                        <li><a href="reservation.html">Réservation</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Contact &amp; horaires</h2>
+                    <ul class="site-footer-contact">
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Boudouaou, Boumerdès, Algérie</span></li>
+                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+213550123456">+213 550 12 34 56</a></li>
+                        <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><a href="mailto:contact@lejardindessaveurs.dz">contact@lejardindessaveurs.dz</a></li>
+                        <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>Tous les jours : 11 h – 23 h</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer-bottom"><p>© 2026 Le Jardin des Saveurs. Tous droits réservés.</p></div>
+        </div>
+    </footer>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+    <script src="site.js" defer></script>
+</body>
+</html>
+
